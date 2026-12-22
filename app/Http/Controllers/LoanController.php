@@ -28,7 +28,7 @@ class LoanController extends Controller
                             ->orWhere('author', 'like', "%{$search}%")
                             ->orWhere('isbn', 'like', "%{$search}%");
                     })->orWhereHas('member', function ($memberQuery) use ($search): void {
-                        $memberQuery->where('name', 'like', "%{$search}%")
+                        $mem berQuery->where('name', 'like', "%{$search}%")
                             ->orWhere('email', 'like', "%{$search}%");
                     });
                 });
